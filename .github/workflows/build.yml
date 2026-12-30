@@ -10,8 +10,8 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: sh gradlew build
-        working-directory: donutprofit
+        working-directory: 'donutprofit 2'
       - uses: actions/upload-artifact@v7
         with:
           name: donutprofit-jar
-          path: donutprofit/build/libs/*.jar
+          path: 'donutprofit 2/build/libs/*.jar'
