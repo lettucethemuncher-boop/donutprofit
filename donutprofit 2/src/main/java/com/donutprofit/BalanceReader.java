@@ -49,7 +49,7 @@ final class BalanceReader {
             OptionalDouble amount = Messages.parse(line);
             if (amount.isPresent()) {
                 count(mc, config, amount.getAsDouble(), actionBar);
-            } else if (line.contains("$")) {
+            } else if (line.contains("$") || line.toLowerCase(Locale.ROOT).contains("deliver")) {
                 notCounted = line.replaceAll("\u00a7.", "").trim();
             }
         }
@@ -90,7 +90,9 @@ final class BalanceReader {
         String before = t.day + t.account + t.source + t.last;
         t.update(balance.getAsDouble(), "sidebar", mc.getUser().getName(), Config.today());
         if (!before.equals(t.day + t.account + t.source + t.last)) config.save();
-        status = "Sidebar: " + Money.format(balance.getAsDouble(), true).substring(1);
+        String shown = Money.format(balance.getAsDouble(), true).substring(1);
+        status = balance.getAsDouble() >= 1e6 ? "Sidebar " + shown + ": rounded, use Messages"
+                : "Sidebar: " + shown;
     }
 
     private static List<String> sidebarLines(Minecraft mc) {

@@ -24,7 +24,12 @@ final class Messages {
             line(NAME + " (?:has )?paid you " + AMT + END),
             line("you (?:have )?received " + AMT + "(?: from .+)?" + END),
             line("\\+ ?" + AMT + " for killing .+"),
-            line("\\+? ?" + AMT));
+            line("\\+? ?" + AMT),
+            // Order wording is not confirmed, so these are deliberately loose. They still
+            // have to start with "you" or the amount, which player chat cannot do.
+            line("you (?:have )?(?:delivered|sold|completed|filled) .*?" + AMT + ".*"),
+            line("you (?:have )?(?:received|earned|got|made) " + AMT + " .*"),
+            line("\\+? ?" + AMT + " (?:received )?(?:from|for) .*(?:order|deliver).*"));
 
     private static final List<Pattern> SPENT = List.of(
             line("you bought .+ for " + AMT + END),
