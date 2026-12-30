@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "donutprofit",
+  "version": "${version}",
+  "name": "Donut Profit of the Day",
+  "description": "A Profit of the Day box for DonutSMP with an in-game edit menu.",
+  "environment": "client",
+  "mixins": ["donutprofit.mixins.json"],
+  "entrypoints": {
+    "client": ["com.donutprofit.DonutProfit"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
