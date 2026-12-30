@@ -10,7 +10,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: sh gradlew build
+        working-directory: donutprofit
       - uses: actions/upload-artifact@v7
         with:
           name: donutprofit-jar
-          path: build/libs/*.jar
+          path: donutprofit/build/libs/*.jar
